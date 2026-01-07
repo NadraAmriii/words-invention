@@ -1,0 +1,77 @@
+01_overview_dashboard : 
+Provides a dataset overview (probably from pandas-profiling or ydata-profiling).
+
+No missing values 
+
+No duplicates 
+
+Shows memory usage (very low, 0.34 MB) 
+
+The word column is the only column with many unique values (2,646), and language is constant (all "arabic").
+
+04_categorical_distributions : 
+Shows the top unique words and counts — looks like you have 2,646 unique Arabic words.
+
+All words are classified as "arabic" in the language column, which is correct.
+
+Some entries start with "Conjugaison:arab/..." or "Conjugaison:persan_dari/..." — these are non-standard words that you may want to clean out if you want pure Arabic words.
+
+Observations / Next Steps for Cleaning
+
+Remove entries with prefixes like Conjugaison: — these are not standard dictionary words.
+
+Check for symbols or numbers — only keep Arabic letters and optional diacritics.
+
+Optional: Normalize diacritics for consistency (حِفْظَةٌ → حفظة).
+
+
+###################################################################"
+ Cleaning Results Analysis
+Overall Success:
+
+✅ Original Dataset: 2,448 words
+✅ Cleaned Dataset: 2,284 words
+✅ Retention Rate: 93.3% (excellent!)
+✅ Removed: 164 words (6.7%)
+
+Key Findings:
+1. Data Quality Improvements:
+
+No duplicates ✓ (0 in both original and cleaned)
+No missing values ✓ (0 in both)
+100% Arabic words ✓ (all non-Arabic filtered out)
+Perfect quality score: 100% for both datasets
+
+2. What Was Removed:
+
+100% of removals = Non-Arabic/Length issues (164 words)
+0 Conjugations (they were already removed or not present)
+0 Duplicates (your data was already unique)
+0 Missing values (no nulls to remove)
+
+This means the 164 removed words were:
+
+Words with non-Arabic characters
+Words outside the 2-30 character range
+Words that didn't match the Arabic pattern regex
+
+3. Word Length Distribution:
+Before Cleaning:
+
+Mean: 6.24 characters
+Range: 2-26 characters
+Most words: 4-10 characters
+
+After Cleaning:
+
+Mean: 5.97 characters (slightly shorter, which is good!)
+Range: 2-16 characters (removed very long outliers)
+More concentrated distribution (better for word generation)
+
+4. Character Analysis:
+
+Original: 96 unique characters
+Cleaned: 77 unique characters
+Removed: 19 non-Arabic or special characters
+
+This is perfect for the word generation algorithm.
